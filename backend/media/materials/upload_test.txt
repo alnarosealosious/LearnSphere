@@ -1,0 +1,1 @@
+LearnSphere file upload test. This file verifies that Django can receive and store learning materials.
