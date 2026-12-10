@@ -4,7 +4,7 @@ from django.utils import timezone
 
 
 from rest_framework.decorators import action
-from django.db.models import Q
+from django.db.models import Q,Avg,Count
 from rest_framework.parsers import (
     JSONParser,
     MultiPartParser,
@@ -83,9 +83,12 @@ class CourseViewSet(viewsets.ModelViewSet):
         courses = (
             Course.objects.select_related('trainer')
             .prefetch_related('modules__lessons__materials')
+            .annotate(
+                average_rating=Avg('reviews__rating'),
+                review_count=Count('reviews', distinct=True)
+            )
             .order_by('-created_at')
         )
-
         # Admin can access all courses.
         if is_admin(user):
             queryset = courses
