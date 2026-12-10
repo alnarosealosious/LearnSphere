@@ -104,6 +104,8 @@ class CourseSerializer(serializers.ModelSerializer):
 
     modules = serializers.SerializerMethodField()
     is_enrolled = serializers.SerializerMethodField()
+    average_rating = serializers.FloatField(read_only=True)
+    review_count = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Course
@@ -121,6 +123,8 @@ class CourseSerializer(serializers.ModelSerializer):
             'updated_at',
             'modules',
             'is_enrolled',
+            'average_rating',
+            'review_count',
         ]
 
         read_only_fields = [
